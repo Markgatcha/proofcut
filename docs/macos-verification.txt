@@ -1,0 +1,47 @@
+ProofCut | Apple Silicon final package verification | 2026-12-17 UTC
+
+PASS   Portable CLI, signed replay and OpenClaw plugin loading
+Host   Apple M4 Pro VM, macOS 26.6.2 arm64, Node 24.22.2, npm 11.19.1
+Media  Native FFmpeg and ffprobe 9.0.2 with libx264
+
+Final download SHA-256 values matched
+f88ff6d109921c0a557d289de346c224dafbc4a087931cfcc6f0e1a73f8e291e  ProofCut-Source.zip
+e55f106c3fc5aaf18bc500091458b23b320e6421271c6c855b173f15f5e0102b  ProofCut-Replay.zip
+
+Fresh /usr/bin/unzip and /usr/bin/ditto -x -k extractions each produced
+35 source files and 252 replay files at 0644, with directories at 0755.
+All extracted bytes matched the downloads after testing. Only README.md
+changed in content from the previous pair. No chmod or installer patch.
+
+OpenClaw 2026.12.13 | openclaw plugins inspect proofcut --runtime --json
+unzip  loaded, imported, activated, 0 diagnostics
+ditto  loaded, imported, activated, 0 diagnostics
+Both registered proofcut_preflight, proofcut_scan and proofcut_render.
+
+Clean unzip extraction
+npm ci --ignore-scripts and npm run check passed. npm test passed 14/14.
+verify-replay 91 passed for run 04f044406fbf, 120 frames and 343 mask checks.
+Recorded edit [62]. Fresh challenge rejected, changed [91].
+
+Same pictures, different file
+npm run demo produced fictional Mac run ccd793717909, review frame 62.
+Mac MP4 2,589,467 bytes. Linux replay 2,589,468 bytes. FFmpeg independently
+matched all 120 decoded SHA-256 frame hashes. Each receipt accepted its own
+MP4 (exit 0). The README comparison and reverse check both returned exit 2,
+accepted false, changed [].
+
+Mac artifact | automated fictional approval
+52319ec587c48fed567391df99374318a0999cac60941af7dc844693d0a488eb  ProofCut-Mac.zip
+61c131b702c207fa4fa144a3a8a631affb8e0f4b0ac02316414d057e57ce4b1e  approved-cut.mp4
+f5e6ed2647fc90d2f96bbed0075b0271478059a48b0d5a590858d2423597bb70  receipt.json
+Ed25519 public-key fingerprint
+aa3791e07d3325861da936e158d51176aee73be5eaadc93dbc0f194c8c86f8ed
+
+Extract the two-file ZIP into ProofCut-Mac beside the source folder.
+From the source folder, this command passed on both fresh extractions.
+node cli.mjs verify ../ProofCut-Mac/receipt.json ../ProofCut-Mac/approved-cut.mp4 aa3791e07d3325861da936e158d51176aee73be5eaadc93dbc0f194c8c86f8ed
+
+Scope
+System Bash syntax, OpenShell 0.1.12 offline policy lint and gateway config
+preflight passed. Docker and nested virtualization were unavailable on this
+VM, so the live model and sandbox enforcement were untested on macOS.

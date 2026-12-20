@@ -1,0 +1,9 @@
+{
+  "id": "proofcut",
+  "name": "ProofCut",
+  "description": "Inspect a clip in OpenShell and prepare a redacted candidate for human review.",
+  "categories": ["other"],
+  "contracts": { "tools": ["proofcut_preflight", "proofcut_scan", "proofcut_render"] },
+  "activation": { "onStartup": true },
+  "configSchema": { "type": "object", "additionalProperties": false }
+}

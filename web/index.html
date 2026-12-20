@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ProofCut • Review</title>
+  <link rel="stylesheet" href="./studio.css">
+  <script type="module" src="./review.mjs"></script>
+</head>
+<body>
+  <header>
+    <div class="shell top">
+      <div class="brand"><span class="mark" aria-hidden="true"></span>ProofCut</div>
+      <div class="top-actions">
+        <span id="engine"></span>
+        <button id="evidence" class="quiet">Run evidence <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <p id="notice" role="status">Preparing this review…</p>
+    <section class="title" hidden id="title">
+      <div>
+        <div id="eyebrow" class="eyebrow"></div>
+        <h1 id="filename"></h1>
+      </div>
+      <div id="media-info" class="mono"></div>
+    </section>
+    <div class="layout" hidden id="workspace">
+      <section class="editor" aria-label="Frame viewer">
+        <div class="controls">
+          <div class="segmented" aria-label="View mode">
+            <button data-mode="source">Source</button>
+            <button data-mode="compare" aria-pressed="true">Compare</button>
+            <button data-mode="cut">Cut</button>
+            <button data-mode="variant" hidden>Edited copy</button>
+          </div>
+          <span class="mono time" id="clock"></span>
+        </div>
+        <div class="stage" id="stage" data-mode="compare">
+          <canvas id="screen" aria-label="Decoded frame"></canvas>
+          <span class="flag left">Source</span><span class="flag right">Cut</span>
+          <div class="split" aria-hidden="true"><b>‹ ›</b></div>
+          <input id="wipe" type="range" min="0" max="100" value="50" aria-label="Compare source with cut">
+        </div>
+        <div class="transport">
+          <button class="step" id="prev" aria-label="Previous frame" title="Previous frame (left arrow)">|◀</button>
+          <button id="play" aria-label="Play" title="Play or pause (space)"><span aria-hidden="true"></span></button>
+          <button class="step" id="next" aria-label="Next frame" title="Next frame (right arrow)">▶|</button>
+          <span id="frame" class="mono"></span>
+          <button id="focus" class="text-button">Jump to focus</button>
+        </div>
+        <div id="timeline">
+          <div id="lanes"></div>
+          <div id="playhead"></div>
+          <input id="seek" type="range" min="0" max="119" aria-label="Frame index">
+        </div>
+        <div class="time-scale mono"><span>00:00</span><span id="duration"></span></div>
+      </section>
+      <aside>
+        <div class="review">
+          <div class="row"><h2 id="review-title">Review masks</h2><span id="count" class="mono"></span></div>
+          <p id="guidance"></p>
+          <div id="regions"></div>
+        </div>
+        <section class="release" aria-label="Approval and delivery">
+          <div id="status" aria-live="polite"></div>
+          <div class="hash" title="Cut SHA-256"><span>SHA-256</span><code id="digest"></code></div>
+          <button id="approve" class="primary">Approve this cut <span aria-hidden="true">→</span></button>
+          <button id="challenge" class="secondary" hidden>Change one frame</button>
+          <button id="deliver" class="primary" hidden>Send to mock inbox <span aria-hidden="true">→</span></button>
+          <div id="downloads" hidden>
+            <a class="primary" href="/download" download>Save cut ↓</a>
+            <a class="secondary" href="/receipt" download>Receipt ↓</a>
+          </div>
+          <div id="file-test" hidden>
+            <label class="secondary" for="candidate">Check a local MP4</label>
+            <input type="file" id="candidate" accept="video/mp4">
+            <p id="comparison" role="status">Try the edited copy or the approved cut from this folder.</p>
+          </div>
+          <p id="issue" role="alert"></p>
+        </section>
+      </aside>
+    </div>
+    <footer id="stats" hidden>
+      <div id="stats-text"></div>
+      <button class="text-button" id="log"></button>
+    </footer>
+  </main>
+  <dialog id="drawer">
+    <div class="row"><h2>Run evidence</h2><button id="close" class="quiet">Close</button></div>
+    <div id="details"></div>
+  </dialog>
+</body>
+</html>

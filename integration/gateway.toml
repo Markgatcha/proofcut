@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+# Adapted from OpenShell v0.1.12 deploy/docker/gateway.toml for ProofCut.
+# Local ports, private runtime paths, custom image and pinned runtime versions.
+# Start via runtime.sh on a trusted development machine.
+[openshell]
+version = 2
+
+[openshell.gateway]
+bind_address = "127.0.0.1:18480"
+health_bind_address = "127.0.0.1:18481"
+log_level = "info"
+compute_driver = "docker"
+disable_tls = true
+
+[openshell.gateway.auth]
+allow_unauthenticated_users = true
+
+[openshell.gateway.gateway_jwt]
+signing_key_path = "tls/jwt/signing.pem"
+public_key_path = "tls/jwt/public.pem"
+kid_path = "tls/jwt/kid"
+gateway_id = "proofcut-local"
+
+[openshell.drivers.docker]
+default_image = "proofcut-editor:1"
+image_pull_policy = "if_not_present"
+sandbox_label = "proofcut-local"
+sandbox_runtime_image = "quay.io/ai-openshell/sandbox:0.1.12"
+supervisor_image = "quay.io/ai-openshell/supervisor:0.1.12"
+app_armor_profile = "Unconfined"

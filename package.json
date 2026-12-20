@@ -1,0 +1,35 @@
+{
+  "name": "proofcut",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Markgatcha/proofcut.git"
+  },
+  "keywords": [
+    "openclaw",
+    "openshell",
+    "privacy",
+    "video-redaction",
+    "local-first"
+  ],
+  "description": "A local OpenClaw video editor with frame-level review and exact-file delivery",
+  "type": "module",
+  "engines": {
+    "node": ">=24.16.0"
+  },
+  "scripts": {
+    "start": "node cli.mjs studio",
+    "check": "node cli.mjs doctor",
+    "test": "node --test test/*.test.mjs",
+    "demo": "node cli.mjs demo",
+    "verify": "node cli.mjs verify"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.2.6",
+    "@fontsource/ibm-plex-mono": "5.2.6",
+    "@tesseract.js-data/eng": "1.0.0",
+    "tesseract.js": "6.0.1"
+  }
+}
