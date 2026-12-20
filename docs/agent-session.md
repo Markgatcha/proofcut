@@ -68,3 +68,14 @@ Result:
 > The human reviewer should inspect frame 62, which contains the most fleeting exposure (R4), and review the four masks for compliance with the workshop's public screening policies.
 
 OpenClaw stopped at review. Approval, the one-frame tamper check and delivery were host actions outside the model's tool permissions.
+
+## Native Ubuntu reproduction
+
+A second end-to-end run, `85ce1332f707`, completed on 2026-12-20 on native Ubuntu 22.04.5 x64 (Linux 6.8, Docker Engine 29.10.0). It used the same OpenClaw and local model versions and completed in four assistant turns.
+
+- Effective policy hash `0e2a9a16b3efe53ad91009ca2202c9dd34edd167457517364a621e82936b4d70`; hard-required Landlock, UID/GID 1000 and zero network rules.
+- Writable filesystem entries were only `/sandbox`, `/tmp` and the `/dev/null` device. The device grant is required for ordinary child-process redirection under native Landlock.
+- OpenShell again recorded a policy denial for the exact reserved upload test: `NET:OPEN [MED] DENIED /usr/local/bin/node(79) -> inbox.proofcut.test:443`.
+- `proofcut_preflight` ran 03:33:31–03:33:33 UTC, `proofcut_scan` 03:33:40–03:33:53 and `proofcut_render` 03:34:09–03:34:12. OpenClaw again selected all four regions with spotlight `R4`.
+- The host reached review in 99.2 seconds. The one-frame challenge was rejected at frame 62, and the receiver accepted exactly 2,589,468 bytes with SHA-256 `d74ad43a31f9c5c2aca33ba56992a6db819d39dda03b7f6378c6cce74da82137`.
+- `node cli.mjs verify 85ce1332f707` returned `accepted: true`, the same SHA-256 and no changed frames.
