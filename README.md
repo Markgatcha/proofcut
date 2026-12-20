@@ -6,7 +6,7 @@ ProofCut helps people check a screen recording before sharing it. A train ticket
 
 <a href="https://github.com/Markgatcha/proofcut/releases/download/v1.0.1/ProofCut-Demo.mp4"><img src="docs/cover.png" alt="ProofCut cover: one frame, 41.7 milliseconds" width="100%"></a>
 
-**Watch the [52-second demo](https://github.com/Markgatcha/proofcut/releases/download/v1.0.1/ProofCut-Demo.mp4), then try the [offline replay](https://github.com/Markgatcha/proofcut/releases/download/v1.0.1/ProofCut-Replay.zip).** The replay runs in a browser and lets you check the approved and edited MP4s locally. Release notes and hashes are on the [v1.0.1 release](https://github.com/Markgatcha/proofcut/releases/tag/v1.0.1).
+**Watch the [52-second demo](https://github.com/Markgatcha/proofcut/releases/download/v1.0.1/ProofCut-Demo.mp4), then try the [offline replay](https://github.com/Markgatcha/proofcut/releases/download/v1.0.1/ProofCut-Replay.zip).** The replay runs in a browser and lets you check the approved and edited MP4s locally. Release notes and hashes are on the [v1.0.1 release](https://github.com/Markgatcha/proofcut/releases/tag/v1.0.1). Read the [OpenClaw Challenge entry](https://dev.to/markgatcha/proofcut-caught-a-417-ms-email-leak-and-proved-the-approved-video-byte-for-byte-1mgm).
 
 **Can you spot the second address?** Play [the fictional recording](samples/snowline.mp4) at normal speed. Then look at frame 62, about 2.583 seconds in. Frame numbers start at zero.
 
