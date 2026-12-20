@@ -11,9 +11,9 @@ cover_image: https://raw.githubusercontent.com/Markgatcha/proofcut/main/docs/cov
 
 How many email addresses can you spot in the first five seconds? Watch once at normal speed.
 
-<video controls preload="metadata" width="100%" poster="https://raw.githubusercontent.com/Markgatcha/proofcut/main/docs/cover.png" src="https://github.com/Markgatcha/proofcut/releases/download/v1.0.0/ProofCut-Demo.mp4"></video>
+<video controls preload="metadata" width="100%" poster="https://raw.githubusercontent.com/Markgatcha/proofcut/main/docs/cover.png" src="https://github.com/Markgatcha/proofcut/releases/download/v1.0.1/ProofCut-Demo.mp4"></video>
 
-[Open the 52.5-second demo video](https://github.com/Markgatcha/proofcut/releases/download/v1.0.0/ProofCut-Demo.mp4)
+[Open the 52.5-second demo video](https://github.com/Markgatcha/proofcut/releases/download/v1.0.1/ProofCut-Demo.mp4)
 
 I built ProofCut for people who share bug reports, tutorials and product walkthroughs. A notification can flash between two clean screenshots. Pause the video on the right frame and anyone can read it.
 
@@ -46,7 +46,7 @@ At **0:11**, look for the OpenShell denial. At **0:35**, a 64 × 20 pixel patch 
 
 The video condenses a real run, reformats the recorded CLI output for readability and labels the automated test approval. The live workflow waits for a person.
 
-Extract the replay, open `index.html` and choose **Check a local MP4**. Pick `edited-copy.mp4`, then `approved-cut.mp4`. The browser hashes both locally. **Run evidence** shows the policy, tool calls and frame hashes. [Download the offline replay](https://github.com/Markgatcha/proofcut/releases/download/v1.0.0/ProofCut-Replay.zip)
+Extract the replay, open `index.html` and choose **Check a local MP4**. Pick `edited-copy.mp4`, then `approved-cut.mp4`. The browser hashes both locally. **Run evidence** shows the policy, tool calls and frame hashes. [Download the offline replay](https://github.com/Markgatcha/proofcut/releases/download/v1.0.1/ProofCut-Replay.zip)
 
 ## Track
 

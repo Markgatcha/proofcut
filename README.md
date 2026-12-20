@@ -4,9 +4,9 @@
 
 ProofCut helps people check a screen recording before sharing it. A train ticket in the five-second sample shows an email address for exactly one frame. OpenClaw chooses what to redact and where to start reviewing. NVIDIA OpenShell confines the editor. A separate verifier checks every decoded frame, and a local mock inbox accepts only the file the reviewer approved.
 
-<a href="https://github.com/Markgatcha/proofcut/releases/download/v1.0.0/ProofCut-Demo.mp4"><img src="docs/cover.png" alt="ProofCut cover: one frame, 41.7 milliseconds" width="100%"></a>
+<a href="https://github.com/Markgatcha/proofcut/releases/download/v1.0.1/ProofCut-Demo.mp4"><img src="docs/cover.png" alt="ProofCut cover: one frame, 41.7 milliseconds" width="100%"></a>
 
-**Watch the [52-second demo](https://github.com/Markgatcha/proofcut/releases/download/v1.0.0/ProofCut-Demo.mp4), then try the [offline replay](https://github.com/Markgatcha/proofcut/releases/download/v1.0.0/ProofCut-Replay.zip).** The replay runs in a browser and lets you check the approved and edited MP4s locally. Release notes and hashes are on the [v1.0.0 release](https://github.com/Markgatcha/proofcut/releases/tag/v1.0.0).
+**Watch the [52-second demo](https://github.com/Markgatcha/proofcut/releases/download/v1.0.1/ProofCut-Demo.mp4), then try the [offline replay](https://github.com/Markgatcha/proofcut/releases/download/v1.0.1/ProofCut-Replay.zip).** The replay runs in a browser and lets you check the approved and edited MP4s locally. Release notes and hashes are on the [v1.0.1 release](https://github.com/Markgatcha/proofcut/releases/tag/v1.0.1).
 
 **Can you spot the second address?** Play [the fictional recording](samples/snowline.mp4) at normal speed. Then look at frame 62, about 2.583 seconds in. Frame numbers start at zero.
 
