@@ -1,8 +1,8 @@
 version: 1
 filesystem_policy:
   include_workdir: true
-  read_only: [/usr, /etc, /lib, /lib64, /bin, /opt, /dev/urandom, /dev/null, /proc]
-  read_write: [/sandbox, /tmp]
+  read_only: [/usr, /etc, /lib, /lib64, /bin, /opt, /dev/urandom, /proc]
+  read_write: [/sandbox, /tmp, /dev/null]
 landlock:
   compatibility: hard_requirement
 process:

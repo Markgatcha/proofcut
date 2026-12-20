@@ -61,8 +61,8 @@ test('An effective policy binds the active sandbox, limited work directories, us
     policy: {
       process: { run_as_group: '1000', run_as_user: '1000' },
       filesystem_policy: {
-        read_write: ['/sandbox', '/tmp'],
-        read_only: ['/usr', '/etc', '/lib', '/lib64', '/bin', '/opt', '/dev/urandom', '/dev/null', '/proc']
+        read_write: ['/sandbox', '/tmp', '/dev/null'],
+        read_only: ['/usr', '/etc', '/lib', '/lib64', '/bin', '/opt', '/dev/urandom', '/proc']
       },
       landlock: { compatibility: 'hard_requirement' }
     }

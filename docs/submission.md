@@ -76,6 +76,8 @@ A failed request could have been a DNS problem. OpenShell's destination-specific
 
 Setup took more work. Offline policy lint, a running Docker driver and an effective sandbox policy are three separate checks. I'd like a single readiness command that reports driver connectivity, Docker networking and Landlock support before the first edit.
 
+Native Ubuntu exposed one filesystem detail: with hard-required Landlock, Node's ordinary child-process redirection failed while `/dev/null` was only readable. Moving that device to the policy's writable list fixed the scan without opening any storage path. A lint-time hint or a more precise `EACCES` target would have saved a long detour.
+
 ## Setup
 
 No login or testing credentials are required. The portable review uses only local files, and the full workflow uses a local model.
@@ -90,9 +92,9 @@ This checks the signature against the public key fingerprint, decodes both MP4s 
 
 For the live OpenClaw run, use Docker Engine 28+ with Linux containers. Run `bash integration/runtime.sh install`, then start `bash integration/runtime.sh gateway` and `bash integration/runtime.sh model` in separate terminals. Once both are ready, run `bash integration/runtime.sh run` and follow the printed review command.
 
-For portable review, run `npm ci --ignore-scripts` and `npm start`. This path uses local OCR and a deterministic edit plan. All 14 tests passed on Windows x64, Ubuntu 24.04 under WSL2, Ubuntu 22.04 with FFmpeg 4.4.2 and macOS 26.6.2 on Apple Silicon. CI covers Ubuntu x64, Ubuntu ARM64, Windows x64 and Apple Silicon macOS.
+For portable review, run `npm ci --ignore-scripts` and `npm start`. This path uses local OCR and a deterministic edit plan. All 14 tests passed on Windows x64, Ubuntu 24.04 under WSL2, Ubuntu 22.04 with FFmpeg 4.4.2 and macOS 26.6.2 on Apple Silicon. CI passes on Ubuntu x64, Ubuntu ARM64, Windows x64 and Apple Silicon macOS.
 
-I ran the full OpenShell workflow on Ubuntu under WSL2 with Docker Engine. On the Mac, OpenClaw loaded all three tools and OpenShell validated the policy and gateway configuration. The Mac VM lacked Docker and nested virtualization. Live enforcement on macOS and runtime testing on Linux ARM64 remain unverified.
+I ran the full OpenShell workflow end-to-end on native Ubuntu 22.04.5 x64 (Linux 6.8, Docker Engine 29.10.0) in addition to the recorded WSL2 run. The native run completed in 99.2 seconds: zero network rules, a matching policy denial, all three OpenClaw tool calls, one-frame rejection and exact-byte delivery. On the Mac, OpenClaw loaded all three tools and OpenShell validated the policy and gateway configuration. The Mac VM lacked Docker and nested virtualization. Live enforcement on macOS and runtime testing on Linux ARM64 remain unverified.
 
 ## Agent Session
 

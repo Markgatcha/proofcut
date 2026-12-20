@@ -41,9 +41,9 @@ The full workflow runs a local Qwen3 4B model on CPU. It needs Bash, curl, tar, 
 
 | Platform | Portable studio and verifier | Full OpenShell workflow |
 | --- | --- | --- |
-| Windows x64 | Tested on Windows Server 2022, FFmpeg 9.0.2; CI covers Windows Server 2025 | Use Ubuntu under WSL2. The recorded run used Docker Engine 29.5.3 inside WSL2. NVIDIA lists WSL2 with Docker Desktop as experimental. |
-| Ubuntu x64 | Tested under WSL2 with FFmpeg 6.1.1 and on Ubuntu 22.04 with FFmpeg 4.4.2; CI covers Ubuntu 22.04 and 24.04 | End-to-end run verified under WSL2. Debian/Ubuntu x64 is an upstream target. |
-| Ubuntu ARM64 | CI covers Ubuntu 24.04 ARM64 | ARM64 binaries and image manifests checked. Runtime verification pending. |
+| Windows x64 | Tested on Windows Server 2022, FFmpeg 9.0.2; CI passes on Windows Server 2025 | Use Ubuntu under WSL2. The recorded run used Docker Engine 29.5.3 inside WSL2. NVIDIA lists WSL2 with Docker Desktop as experimental. |
+| Ubuntu x64 | Tested under WSL2 with FFmpeg 6.1.1 and on Ubuntu 22.04 with FFmpeg 4.4.2; CI passes on Ubuntu 22.04 and 24.04 | End-to-end run verified on native Ubuntu 22.04.5 x64 (kernel 6.8, Docker Engine 29.10.0) and under WSL2. |
+| Ubuntu ARM64 | CI passes on Ubuntu 24.04 ARM64 | ARM64 binaries and image manifests checked. Runtime verification pending. |
 | Apple Silicon macOS | Tested on macOS 26.6.2, M4 Pro VM, FFmpeg 9.0.2. All 14 tests and the signed replay passed. | OpenClaw loaded all three tools. OpenShell CLI, policy lint and gateway configuration passed. The VM lacked Docker and nested virtualization, so live enforcement on macOS remains unverified. |
 | Intel macOS | Portable path only, unverified | Outside the bundled OpenShell installer targets. |
 
